@@ -1933,20 +1933,6 @@ SH_LESSONS.push(...[{"id":"b1-standup","cat":"work","lv":3,"icon":"🗓️","tit
     main.appendChild(box);
   }
 
-  function chipRow(r, res) {
-    const T = tokens(r[0]);
-    const wrap = E('div', 'sd-chips-w');
-    wrap.appendChild(E('div', 'sd-chips-t', res ? 'Kết quả từng từ (chạm từ đỏ để nghe riêng)' : 'Nghe và lặp lại câu trên'));
-    const row = E('div', 'sd-wchips');
-    T.toks.forEach((t, k) => {
-      const ok = res ? res.ok[k] : null;
-      const c = E('button', 'sd-wchip' + (ok === true ? ' ok' : ok === false ? ' bad' : ''), ok === null ? t.replace(/[A-Za-z0-9’']/g, '•') : t);
-      if (ok !== null) c.addEventListener('click', () => speak(clean(t) || t, 0.75));
-      row.appendChild(c);
-    });
-    wrap.appendChild(row);
-    return wrap;
-  }
   // giải thích con số: đây là độ khớp của máy nhận diện giọng nói, không phải điểm phát âm
   function scoreInfo() {
     const d = E('details', 'sd-info');
@@ -2030,7 +2016,7 @@ SH_LESSONS.push(...[{"id":"b1-standup","cat":"work","lv":3,"icon":"🗓️","tit
       sc.appendChild(scoreInfo());
       box.appendChild(sc);
     }
-    if (!opt.recall || last.res) box.appendChild(chipRow(r, last.res));
+    // v278: bỏ hàng "Kết quả từng từ": câu mẫu phía trên đã tô đỏ từ sai và chạm được để nghe từng từ
     // so sánh: giọng mẫu và giọng của bạn đặt cạnh nhau
     const recOut = E('div', 'pr-rec-out');
     const ab = E('div', 'sd-ab');
