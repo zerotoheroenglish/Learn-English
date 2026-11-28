@@ -292,9 +292,34 @@ const QBB = (() => {
   const T = QB_DATA.tr.map(([g, vi, en, alt, ex]) => ({ g, vi, en, alt, ex, key: en }));
   const S = QB_DATA.st.map(([g, s, q, alt, ex, hint]) => ({ g, s, en: q, alt, ex: [ex], hint, key: s }));
   const F = QB_DATA.er.map(([g, w, r, alt, ex]) => ({ g, w, en: r, alt, ex: [ex], key: w }));
+  /* v275: gợi ý từ → câu hỏi. Từ khoá cho sẵn, bạn tự thêm trợ động từ, chia động từ, thêm từ còn thiếu (much / many, your…).
+     [nhóm, gợi ý, đáp án, cách nói khác, nghĩa, giải thích] */
+  const CUE = [
+    ['be', 'Where / (be) / you / yesterday?', 'Where were you yesterday?', [], 'Hôm qua bạn ở đâu?',
+      ['Có “yesterday” → thì quá khứ, “be” chia thành was / were.', 'Chủ ngữ là “you” → dùng “were”.', 'Đảo “were” lên trước chủ ngữ: Where + were + you + yesterday?']],
+    ['be', 'Who / (be) / with you?', 'Who was with you?', ['Who were you with?', 'Who was with you yesterday?', 'Who is with you?'], 'Ai đã đi cùng bạn?',
+      ['Câu này nối tiếp câu “Where were you yesterday?” nên dùng quá khứ.', '“Who” là chủ ngữ của câu hỏi (ai đi cùng?) → động từ chia theo số ít: “was”, không đảo.', 'Cách khác: “Who were you with?” (you là chủ ngữ, giới từ “with” để cuối câu).']],
+    ['be', 'What / (be) / weather like?', 'What was the weather like?', ['What was the weather like yesterday?', 'What is the weather like?'], 'Thời tiết (hôm qua) thế nào?',
+      ['Cụm cố định hỏi thời tiết: What + be + the weather + like?', 'Nói về hôm qua → “was”. Thêm “the” trước “weather”.', 'Không dùng “How was the weather like?”: có “like” thì phải dùng “What”.']],
+    ['how', 'How much / coffee / drink / a day?', 'How much coffee do you drink a day?', ['How much coffee do you drink per day?', 'How much coffee do you drink every day?'], 'Mỗi ngày bạn uống bao nhiêu cà phê?',
+      ['“Coffee” là danh từ không đếm được → How much.', 'Thói quen hằng ngày → hiện tại đơn, cần trợ động từ “do”.', 'How much + coffee + do + you + drink + a day?']],
+    ['how', 'How long / your English class?', 'How long is your English class?', ['How long was your English class?'], 'Lớp tiếng Anh của bạn kéo dài bao lâu?',
+      ['Hỏi một việc kéo dài bao lâu: How long + be + chủ ngữ?', 'Chủ ngữ “your English class” là số ít → “is”.', 'Không cần “do”: câu đã có động từ “be”.']],
+    ['how', 'How / water / drink?', 'How much water do you drink?', ['How much water do you drink a day?', 'How much water do you drink every day?', 'How much water do you drink per day?'], 'Bạn uống bao nhiêu nước?',
+      ['Gợi ý chỉ có “How”: bạn tự thêm “much”, vì “water” không đếm được.', 'Thói quen → hiện tại đơn, thêm “do you”.', 'How much + water + do + you + drink?']],
+    ['how', 'How / far / walk / for exercise?', 'How far do you walk for exercise?', ['How far do you usually walk for exercise?'], 'Bạn đi bộ bao xa để tập thể dục?',
+      ['Hỏi khoảng cách → How far.', 'Thói quen → hiện tại đơn, thêm “do you”.', 'How far + do + you + walk + for exercise?']],
+    ['how', 'How / text messages / you / send?', 'How many text messages do you send?', ['How many text messages do you send a day?', 'How many text messages do you send every day?', 'How many texts do you send?'], 'Bạn gửi bao nhiêu tin nhắn?',
+      ['“Text messages” là danh từ đếm được, số nhiều → How many (không dùng How much).', 'Thêm trợ động từ “do”: How many + text messages + do + you + send?']],
+    ['how', 'How long / stop using / phone before bedtime?', 'How long before bedtime do you stop using your phone?', ['How long before bed do you stop using your phone?', 'How long before you go to bed do you stop using your phone?'], 'Bạn ngừng dùng điện thoại bao lâu trước giờ đi ngủ?',
+      ['Ý câu là “trước giờ ngủ bao lâu” → đặt “before bedtime” ngay sau “How long”.', '“How long do you stop using your phone?” nghe như hỏi bạn ngừng dùng trong bao lâu, sai ý.', 'Thêm “do you” và “your” trước “phone”.']],
+    ['how', 'How often / brush / teeth?', 'How often do you brush your teeth?', [], 'Bạn đánh răng bao lâu một lần?',
+      ['Hỏi mức độ thường xuyên → How often.', 'Thói quen → hiện tại đơn, thêm “do you”.', 'Thêm “your” trước “teeth”: brush your teeth.']]
+  ].map(([g, cue, en, alt, vi, ex]) => ({ g, cue, en, alt, vi, ex, key: 'cue|' + en }));
   const MODES = [
     { id: 'order', icon: '🧩', title: 'Word order', sub: 'Chạm vào các từ bị xáo trộn để ghép lại thành câu hỏi đúng.', bank: T },
     { id: 'trans', icon: '🔁', title: 'Statement → question', sub: 'Đặt câu hỏi cho phần in đậm, hoặc đổi thành câu hỏi Yes/No.', bank: S },
+    { id: 'cue', icon: '🧱', title: 'Word cues → question', sub: 'Có sẵn từ gợi ý (Where / be / you / yesterday). Bạn tự thêm trợ động từ, chia động từ và viết câu hỏi hoàn chỉnh.', bank: CUE, isNew: true },
     { id: 'vi', icon: '💬', title: 'Vietnamese → question', sub: 'Tự gõ câu hỏi tiếng Anh, app chấm và phân tích từng bước.', bank: T, star: true },
     { id: 'fix', icon: '🔍', title: 'Find the mistake', sub: 'Câu hỏi có một lỗi sai. Tìm ra và viết lại cho đúng.', bank: F }
   ];
@@ -627,10 +652,10 @@ const QBB = (() => {
   /* ---------- trang chính ---------- */
   const pool = () => st.g === 'all' ? null : st.g;
   const inG = it => (st.lv === 'all' || lvOf(it) === st.lv) && (!pool() || it.g === pool());
-  const ALL = [...T, ...S, ...F];
+  const ALL = [...T, ...S, ...F, ...CUE];
   const cnt = f => ALL.filter(f).length;
-  const cntDone = f => [['order', T], ['vi', T], ['trans', S], ['fix', F]].reduce((k, [m, b]) => k + b.filter(it => f(it) && done(m, it)).length, 0);
-  const total = f => T.filter(f).length * 2 + S.filter(f).length + F.filter(f).length;
+  const cntDone = f => [['order', T], ['vi', T], ['trans', S], ['fix', F], ['cue', CUE]].reduce((k, [m, b]) => k + b.filter(it => f(it) && done(m, it)).length, 0);
+  const total = f => T.filter(f).length * 2 + S.filter(f).length + F.filter(f).length + CUE.filter(f).length;
   function renderHome() {
     st.round = null;
     root.innerHTML = '';
@@ -801,6 +826,12 @@ const QBB = (() => {
       const pl = E('button', 'play-mini', '▶'); pl.setAttribute('aria-label', 'Nghe câu'); pl.addEventListener('click', () => hear(it.s.replace(/[[\]]/g, ''), 0.85));
       big.appendChild(document.createTextNode(' ')); big.appendChild(pl);
       card.appendChild(big);
+    } else if (mid === 'cue') {
+      card.appendChild(E('div', 'qb-ask', 'Dùng các từ gợi ý, viết thành câu hỏi hoàn chỉnh (thêm trợ động từ, chia động từ, thêm từ còn thiếu):'));
+      card.appendChild(E('div', 'qb-big qb-en', it.cue));
+      const hv = E('button', 'ls-slow qb-skip', '💡 Xem nghĩa tiếng Việt');
+      hv.addEventListener('click', () => { hv.replaceWith(E('div', 'qb-vi-hint', '“' + it.vi + '”')); });
+      card.appendChild(hv);
     } else {
       card.appendChild(E('div', 'qb-ask', 'Câu hỏi sau có lỗi sai. Tìm lỗi và viết lại cho đúng:'));
       card.appendChild(E('div', 'qb-big qb-en qb-bad', '✗ ' + it.w));
@@ -829,13 +860,13 @@ const QBB = (() => {
 
   // v143: câu sai → Mistakes
   function qbMk(mid, it, r, user) {
-    if (typeof window.mkAdd !== 'function' || !it || !it.en || !/^(vi|trans|fix|order)$/.test(mid)) return;
+    if (typeof window.mkAdd !== 'function' || !it || !it.en || !/^(vi|trans|fix|order|cue)$/.test(mid)) return;
     const k = 'qb|' + mid + '|' + it.en;
     if (r.ok) { window.mkOk(k); return; }
     const models = [it.en, ...(it.alt || [])];
-    const p = mid === 'fix' ? it.w : mid === 'trans' ? String(it.s || '').replace(/\[([^\]]+)\]/g, '[$1]') : it.vi;
-    const ask = mid === 'fix' ? 'Sửa lại câu hỏi cho đúng' : mid === 'trans' ? (it.hint || (/\[/.test(it.s || '') ? 'Đặt câu hỏi cho phần trong [ ]' : 'Đổi thành câu hỏi Yes/No')) : 'Viết câu hỏi tiếng Anh';
-    window.mkAdd({ k, src: 'qb', cat: { vi: 'Dịch câu hỏi', trans: 'Đặt câu hỏi', fix: 'Sửa câu hỏi sai', order: 'Sắp xếp câu hỏi' }[mid], mode: mid === 'fix' ? 'fix' : 'sent', ask, p, hint: mid === 'trans' || mid === 'fix' ? (it.vi || '') : '', a: models, wrong: user || '', why: (it.ex || []).join(' ') });
+    const p = mid === 'cue' ? it.cue : mid === 'fix' ? it.w : mid === 'trans' ? String(it.s || '').replace(/\[([^\]]+)\]/g, '[$1]') : it.vi;
+    const ask = mid === 'cue' ? 'Dùng từ gợi ý, viết câu hỏi hoàn chỉnh' : mid === 'fix' ? 'Sửa lại câu hỏi cho đúng' : mid === 'trans' ? (it.hint || (/\[/.test(it.s || '') ? 'Đặt câu hỏi cho phần trong [ ]' : 'Đổi thành câu hỏi Yes/No')) : 'Viết câu hỏi tiếng Anh';
+    window.mkAdd({ k, src: 'qb', cat: { vi: 'Dịch câu hỏi', trans: 'Đặt câu hỏi', fix: 'Sửa câu hỏi sai', order: 'Sắp xếp câu hỏi', cue: 'Câu hỏi từ gợi ý' }[mid], mode: mid === 'fix' ? 'fix' : 'sent', ask, p, hint: mid === 'trans' || mid === 'fix' ? (it.vi || '') : '', a: models, wrong: user || '', why: (it.ex || []).join(' ') });
   }
   function finish(card, it, r, user, lock) {
     const R = st.round, mid = R.m.id;
@@ -871,7 +902,7 @@ const QBB = (() => {
     if (!r.ok && !r.skipped && r.k) { const l = E('div', 'qb-line'); l.appendChild(E('span', 'qb-lbl', 'Đáp án mẫu')); l.appendChild(E('b', null, it.en)); fb.appendChild(l); }
     const others = models.filter(x => x !== shown && x !== it.en);
     if (others.length) { const l = E('div', 'qb-line qb-alt'); l.appendChild(E('span', 'qb-lbl', 'Cách nói khác')); l.appendChild(E('span', null, others.join('  ·  '))); fb.appendChild(l); }
-    if (mid === 'order' || mid === 'trans' || mid === 'aux' || mid === 'short') { const l = E('div', 'qb-line qb-alt'); l.appendChild(E('span', 'qb-lbl', 'Nghĩa')); l.appendChild(E('span', null, it.vi || '')); if (it.vi) fb.appendChild(l); }
+    if (mid === 'order' || mid === 'trans' || mid === 'aux' || mid === 'short' || mid === 'cue') { const l = E('div', 'qb-line qb-alt'); l.appendChild(E('span', 'qb-lbl', 'Nghĩa')); l.appendChild(E('span', null, it.vi || '')); if (it.vi) fb.appendChild(l); }
     if (/\?\s*$/.test(shown)) { const yn = !/^(what|where|when|why|who|whom|whose|which|how)\b/i.test(shown); const l = E('div', 'qb-line qb-alt'); l.appendChild(E('span', 'qb-lbl', 'Ngữ điệu')); l.appendChild(E('span', null, yn ? '↗ Lên giọng ở cuối câu (câu hỏi Yes/No)' : '↘ Xuống giọng ở cuối câu (câu hỏi Wh-)')); fb.appendChild(l); }
     const an = E('div', 'qb-why');
     an.appendChild(E('div', 'qb-why-t', it.ex.length > 1 ? 'Phân tích' : 'Giải thích'));
