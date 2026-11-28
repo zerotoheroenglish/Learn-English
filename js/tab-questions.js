@@ -297,11 +297,11 @@ const QBB = (() => {
   const CUE = [
     ['be', 'Where / (be) / you / yesterday?', 'Where were you yesterday?', [], 'Hôm qua bạn ở đâu?',
       ['Có “yesterday” → thì quá khứ, “be” chia thành was / were.', 'Chủ ngữ là “you” → dùng “were”.', 'Đảo “were” lên trước chủ ngữ: Where + were + you + yesterday?']],
-    ['be', 'Who / (be) / with you?', 'Who was with you?', ['Who were you with?', 'Who was with you yesterday?'], 'Ai đã đi cùng bạn?',
-      ['Câu này nối tiếp câu “Where were you yesterday?” nên dùng quá khứ.', '“Who” là chủ ngữ của câu hỏi (ai đi cùng?) → động từ chia theo số ít: “was”, không đảo.', 'Cách khác: “Who were you with?” (you là chủ ngữ, giới từ “with” để cuối câu).'], 'Hỏi về hôm qua'],
+    ['be', 'Who / (be) / with you?', 'Who was with you?', ['Who was with you yesterday?'], 'Ai đã đi cùng bạn?',
+      ['Câu này nối tiếp câu “Where were you yesterday?” nên dùng quá khứ.', '“Who” là chủ ngữ của câu hỏi (ai đi cùng?) → động từ chia theo số ít: “was”, không đảo.', 'Giữ đúng thứ tự gợi ý: Who + was + with you?'], 'Hỏi về hôm qua'],
     ['be', 'What / (be) / weather like?', 'What was the weather like?', ['What was the weather like yesterday?'], 'Hôm qua thời tiết thế nào?',
       ['Cụm cố định hỏi thời tiết: What + be + the weather + like?', 'Nói về hôm qua → “was”. Thêm “the” trước “weather”.', 'Không dùng “How was the weather like?”: có “like” thì phải dùng “What”.'], 'Hỏi về hôm qua'],
-    ['how', 'How much / coffee / drink / a day?', 'How much coffee do you drink a day?', ['How much coffee do you drink per day?', 'How much coffee do you drink every day?'], 'Mỗi ngày bạn uống bao nhiêu cà phê?',
+    ['how', 'How much / coffee / drink / a day?', 'How much coffee do you drink a day?', [], 'Mỗi ngày bạn uống bao nhiêu cà phê?',
       ['“Coffee” là danh từ không đếm được → How much.', 'Thói quen hằng ngày → hiện tại đơn, cần trợ động từ “do”.', 'How much + coffee + do + you + drink + a day?']],
     ['how', 'How long / your English class?', 'How long is your English class?', ['How long was your English class?'], 'Lớp tiếng Anh của bạn kéo dài bao lâu?',
       ['Hỏi một việc kéo dài bao lâu: How long + be + chủ ngữ?', 'Chủ ngữ “your English class” là số ít → “is”.', 'Không cần “do”: câu đã có động từ “be”.']],
@@ -309,10 +309,10 @@ const QBB = (() => {
       ['Gợi ý chỉ có “How”: bạn tự thêm “much”, vì “water” không đếm được.', 'Thói quen → hiện tại đơn, thêm “do you”.', 'How much + water + do + you + drink?']],
     ['how', 'How / far / walk / for exercise?', 'How far do you walk for exercise?', ['How far do you usually walk for exercise?'], 'Bạn đi bộ bao xa để tập thể dục?',
       ['Hỏi khoảng cách → How far.', 'Thói quen → hiện tại đơn, thêm “do you”.', 'How far + do + you + walk + for exercise?']],
-    ['how', 'How / text messages / you / send?', 'How many text messages do you send?', ['How many text messages do you send a day?', 'How many text messages do you send every day?', 'How many texts do you send?'], 'Bạn gửi bao nhiêu tin nhắn?',
+    ['how', 'How / text messages / you / send?', 'How many text messages do you send?', ['How many text messages do you send a day?', 'How many text messages do you send every day?'], 'Bạn gửi bao nhiêu tin nhắn?',
       ['“Text messages” là danh từ đếm được, số nhiều → How many (không dùng How much).', 'Thêm trợ động từ “do”: How many + text messages + do + you + send?']],
-    ['how', 'How long / stop using / phone before bedtime?', 'How long before bedtime do you stop using your phone?', ['How long before bed do you stop using your phone?', 'How long before you go to bed do you stop using your phone?'], 'Bạn ngừng dùng điện thoại bao lâu trước giờ đi ngủ?',
-      ['Ý câu là “trước giờ ngủ bao lâu” → đặt “before bedtime” ngay sau “How long”.', '“How long do you stop using your phone?” nghe như hỏi bạn ngừng dùng trong bao lâu, sai ý.', 'Thêm “do you” và “your” trước “phone”.']],
+    ['how', 'How long / stop using / phone before bedtime?', 'How long do you stop using your phone before bedtime?', [], 'Bạn ngừng dùng điện thoại bao lâu trước giờ đi ngủ?',
+      ['Giữ đúng thứ tự gợi ý; thói quen → hiện tại đơn, thêm “do you” sau “How long”.', '“stop + V-ing”: stop using (ngừng dùng).', 'Thêm “your” trước “phone”.']],
     ['how', 'How often / brush / teeth?', 'How often do you brush your teeth?', [], 'Bạn đánh răng bao lâu một lần?',
       ['Hỏi mức độ thường xuyên → How often.', 'Thói quen → hiện tại đơn, thêm “do you”.', 'Thêm “your” trước “teeth”: brush your teeth.']],
     // v276: thêm 30 câu (cuối tuần · khả năng & mong muốn · đi lại & mua sắm). Phần tử thứ 7 (nếu có) là ngữ cảnh hiện ngay dưới gợi ý.
@@ -320,25 +320,25 @@ const QBB = (() => {
       ['Hỏi về cuối tuần đã qua → quá khứ của “be”.', 'Chủ ngữ “your weekend” số ít → “was”.', 'How + was + your weekend?'], 'Hỏi về cuối tuần vừa rồi'],
     ['did', 'What / you / do?', 'What did you do?', ['What did you do at the weekend?', 'What did you do on the weekend?', 'What did you do last weekend?'], 'Bạn đã làm gì (cuối tuần)?',
       ['Việc đã xảy ra (cuối tuần vừa rồi) → quá khứ đơn, dùng trợ động từ “did”.', 'Sau “did” động từ giữ nguyên mẫu: do (không dùng did).', 'Lưu ý: “What do you do?” là hỏi nghề nghiệp, khác nghĩa.'], 'Hỏi về cuối tuần vừa rồi'],
-    ['did', 'Who / you / go / with?', 'Who did you go with?', ['Who did you go with at the weekend?', 'Who did you go there with?'], 'Bạn đã đi với ai?',
+    ['did', 'Who / you / go / with?', 'Who did you go with?', ['Who did you go with at the weekend?'], 'Bạn đã đi với ai?',
       ['Quá khứ → thêm “did”, động từ “go” giữ nguyên mẫu.', 'Giới từ “with” đứng cuối câu: Who did you go with?'], 'Hỏi về cuối tuần vừa rồi'],
     ['did', 'Did / study / yesterday?', 'Did you study yesterday?', [], 'Hôm qua bạn có học bài không?',
       ['Câu hỏi Yes/No ở quá khứ: Did + chủ ngữ + V nguyên mẫu?', 'Gợi ý thiếu chủ ngữ → thêm “you”.', 'Không chia “studied” sau “did”.']],
-    ['did', 'How long / study for?', 'How long did you study for?', ['How long did you study?'], 'Bạn đã học trong bao lâu?',
-      ['Hỏi thời gian kéo dài → How long.', 'Nói về hôm qua → thêm “did you”, “study” giữ nguyên mẫu.', '“for” ở cuối câu có thể bỏ: How long did you study?'], 'Nối tiếp câu “Did you study yesterday?”'],
-    ['be', 'When / you / a child / what / your / favourite / thing?', 'When you were a child, what was your favourite thing?', ['What was your favourite thing when you were a child?', 'When you were a child, what was your favourite toy?'], 'Hồi nhỏ, thứ bạn thích nhất là gì?',
+    ['did', 'How long / study for?', 'How long did you study for?', [], 'Bạn đã học trong bao lâu?',
+      ['Hỏi thời gian kéo dài → How long.', 'Nói về hôm qua → thêm “did you”, “study” giữ nguyên mẫu.', 'Giữ “for” ở cuối câu như gợi ý.'], 'Nối tiếp câu “Did you study yesterday?”'],
+    ['be', 'When / you / a child / what / your / favourite / thing?', 'When you were a child, what was your favourite thing?', [], 'Hồi nhỏ, thứ bạn thích nhất là gì?',
       ['Vế “When you were a child” là câu kể bình thường (không đảo), dùng “were” vì nói về quá khứ.', 'Vế hỏi: What + was + your favourite thing?', 'Hai vế cách nhau bằng dấu phẩy. Viết “favorite” kiểu Mỹ cũng được.']],
     ['modal', 'Would / you / like / be / famous / social media?', 'Would you like to be famous on social media?', [], 'Bạn có muốn nổi tiếng trên mạng xã hội không?',
       ['Would you like + to + V: “to be”, không bỏ “to”.', 'Trên mạng xã hội → giới từ “on”: on social media.']],
-    ['did', 'When / you / last / listen / the news / the radio?', 'When did you last listen to the news on the radio?', ['When was the last time you listened to the news on the radio?'], 'Lần gần nhất bạn nghe tin tức trên radio là khi nào?',
+    ['did', 'When / you / last / listen / the news / the radio?', 'When did you last listen to the news on the radio?', [], 'Lần gần nhất bạn nghe tin tức trên radio là khi nào?',
       ['Quá khứ → When + did + you + last + V nguyên mẫu?', '“listen” luôn đi với “to”: listen to the news.', 'Trên radio → “on the radio”.']],
-    ['did', 'What / you / have / lunch / yesterday?', 'What did you have for lunch yesterday?', ['What did you eat for lunch yesterday?'], 'Hôm qua bạn ăn trưa món gì?',
+    ['did', 'What / you / have / lunch / yesterday?', 'What did you have for lunch yesterday?', [], 'Hôm qua bạn ăn trưa món gì?',
       ['Quá khứ → What + did + you + have?', 'Ăn gì cho bữa trưa → “have … for lunch”, cần giới từ “for”.']],
-    ['did', 'What / school / you / go / from / five / to / twelve / years old?', 'What school did you go to from five to twelve years old?', ['Which school did you go to from five to twelve years old?', 'What school did you go to from the age of five to twelve?', 'Which school did you go to from the age of five to twelve?'], 'Từ 5 đến 12 tuổi bạn học trường nào?',
-      ['Quá khứ → What school + did + you + go to?', '“go to school”: giữ “to” ở sau “go”.', 'Tự nhiên hơn: “from the age of five to twelve”.']],
+    ['did', 'What / school / you / go / from / five / to / twelve / years old?', 'What school did you go to from five to twelve years old?', [], 'Từ 5 đến 12 tuổi bạn học trường nào?',
+      ['Quá khứ → What school + did + you + go to?', '“go to school”: giữ “to” ở sau “go”.', 'Giữ đúng thứ tự: … from five to twelve years old?']],
     ['modal', 'Can / cook?', 'Can you cook?', [], 'Bạn có biết nấu ăn không?',
       ['Hỏi khả năng: Can + chủ ngữ + V nguyên mẫu?', 'Gợi ý thiếu chủ ngữ → thêm “you”.']],
-    ['modal', 'Can / drive / car?', 'Can you drive a car?', ['Can you drive?'], 'Bạn có biết lái ô tô không?',
+    ['modal', 'Can / drive / car?', 'Can you drive a car?', [], 'Bạn có biết lái ô tô không?',
       ['Can + you + drive?', '“car” là danh từ đếm được số ít → cần “a”: drive a car.']],
     ['modal', 'What / would / like / learn?', 'What would you like to learn?', [], 'Bạn muốn học gì?',
       ['What + would + you + like + to + V?', 'Không bỏ “to”: like to learn.']],
@@ -348,19 +348,19 @@ const QBB = (() => {
       ['Câu hỏi với tính từ “good” → dùng “be”: Are + you + good…?', 'Giỏi với con số → “good with numbers” (cũng nghe nói “good at numbers”).']],
     ['modal', 'Can / sing?', 'Can you sing?', [], 'Bạn có biết hát không?',
       ['Can + you + sing?', 'Sau “can” động từ giữ nguyên mẫu, không thêm “to”.']],
-    ['modal', 'Can / ride / bike?', 'Can you ride a bike?', ['Can you ride a bicycle?'], 'Bạn có biết đi xe đạp không?',
+    ['modal', 'Can / ride / bike?', 'Can you ride a bike?', [], 'Bạn có biết đi xe đạp không?',
       ['Can + you + ride?', 'Đi xe đạp → “ride a bike”, cần “a”.']],
-    ['modal', 'What language / would / like / learn?', 'What language would you like to learn?', ['Which language would you like to learn?'], 'Bạn muốn học ngôn ngữ nào?',
+    ['modal', 'What language / would / like / learn?', 'What language would you like to learn?', [], 'Bạn muốn học ngôn ngữ nào?',
       ['What language + would + you + like + to learn?', 'Không bỏ “to” sau “like”.']],
     ['be', 'Are / good / languages?', 'Are you good at languages?', [], 'Bạn có giỏi ngoại ngữ không?',
       ['Are + you + good…?', 'Giỏi một môn / lĩnh vực → “good at”: good at languages.']],
     ['modal', 'What job / would / like / do?', 'What job would you like to do?', [], 'Bạn muốn làm công việc gì?',
       ['What job + would + you + like + to do?', 'Không bỏ “to”: like to do.']],
-    ['do', 'What / transport / you / prefer?', 'What transport do you prefer?', ['What kind of transport do you prefer?', 'What type of transport do you prefer?', 'Which transport do you prefer?'], 'Bạn thích phương tiện đi lại nào hơn?',
+    ['do', 'What / transport / you / prefer?', 'What transport do you prefer?', ['What kind of transport do you prefer?', 'What type of transport do you prefer?'], 'Bạn thích phương tiện đi lại nào hơn?',
       ['Sở thích chung → hiện tại đơn, thêm “do”.', 'What transport + do + you + prefer?']],
-    ['do', 'How / people / travel around / your city?', 'How do people travel around your city?', ['How do people get around your city?'], 'Người dân đi lại trong thành phố của bạn bằng cách nào?',
+    ['do', 'How / people / travel around / your city?', 'How do people travel around your city?', [], 'Người dân đi lại trong thành phố của bạn bằng cách nào?',
       ['Việc thường xảy ra → hiện tại đơn.', '“people” là số nhiều → “do” (không dùng “does”).', 'How + do + people + travel around + your city?']],
-    ['did', 'How / you / travel / class today?', 'How did you travel to class today?', ['How did you get to class today?', 'How did you come to class today?'], 'Hôm nay bạn đến lớp bằng gì?',
+    ['did', 'How / you / travel / class today?', 'How did you travel to class today?', [], 'Hôm nay bạn đến lớp bằng gì?',
       ['Đã đến lớp rồi → quá khứ, thêm “did”.', 'Đi đến đâu → cần “to”: travel to class.']],
     ['do', 'Where / usually / buy clothes?', 'Where do you usually buy clothes?', ['Where do you usually buy your clothes?'], 'Bạn thường mua quần áo ở đâu?',
       ['Thói quen (usually) → hiện tại đơn, thêm “do you”.', 'Trạng từ “usually” đứng sau chủ ngữ, trước động từ: do you usually buy.']],
@@ -372,7 +372,7 @@ const QBB = (() => {
       ['Thói quen → hiện tại đơn: What transport + do + you + use?']],
     ['did', 'Did / use / public transport / get / class today?', 'Did you use public transport to get to class today?', [], 'Hôm nay bạn có đi phương tiện công cộng đến lớp không?',
       ['Câu hỏi Yes/No quá khứ: Did + you + use…?', 'Chỉ mục đích → “to get”; đến nơi nào → “get to class”.']],
-    ['be', 'Which / transport / best / long journeys?', 'Which transport is best for long journeys?', ['Which transport is the best for long journeys?', 'Which kind of transport is best for long journeys?', 'What transport is best for long journeys?'], 'Phương tiện nào tốt nhất cho chuyến đi xa?',
+    ['be', 'Which / transport / best / long journeys?', 'Which transport is best for long journeys?', ['Which transport is the best for long journeys?', 'Which kind of transport is best for long journeys?'], 'Phương tiện nào tốt nhất cho chuyến đi xa?',
       ['Câu có tính từ “best” → cần “is”: Which transport + is + best?', 'Tốt cho việc gì → “best for”: best for long journeys.']],
     ['do', 'What / usually / wear / weekends?', 'What do you usually wear at weekends?', ['What do you usually wear on weekends?', 'What do you usually wear at the weekend?', 'What do you usually wear on the weekend?'], 'Cuối tuần bạn thường mặc gì?',
       ['Thói quen → hiện tại đơn: What + do + you + usually + wear?', 'Vào cuối tuần: “at weekends” (Anh) hoặc “on weekends” (Mỹ).']]
@@ -910,7 +910,10 @@ const QBB = (() => {
       const v = inp.value.trim();
       if (!v) { inp.focus(); return; }
       if (mid === 'fix' && v === it.w) { inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); return; }
-      finish(card, it, check(v, it), v, [ck, skip, inp]);
+      let r = check(v, it);
+      // v277: dạng từ gợi ý: các từ gợi ý phải giữ đúng thứ tự
+      if (mid === 'cue' && !r.ok && !cueInOrder(v, it.cue)) r = Object.assign({}, r, { tips: ['Giữ nguyên thứ tự các từ gợi ý: ' + it.cue.replace(/\s*\/\s*/g, ' → ').replace(/\?$/, '') + '. Chỉ thêm từ vào giữa, không đổi chỗ.'].concat(r.tips || []) });
+      finish(card, it, r, v, [ck, skip, inp]);
     };
     ck.addEventListener('click', go);
     skip.addEventListener('click', () => finish(card, it, { ok: false, pct: 0, skipped: true }, '', [ck, skip, inp]));
@@ -920,6 +923,18 @@ const QBB = (() => {
     setTimeout(() => { try { if (matchMedia('(hover:hover)').matches) inp.focus(); } catch (e) {} }, 50);
   }
 
+  // v277: các từ gợi ý có xuất hiện theo đúng thứ tự trong câu bạn viết không (cho phép chia động từ: study → studied)
+  function cueInOrder(user, cue) {
+    const u = norm(user), c = norm(cue.replace(/\(be\)/g, ' '));
+    let i = 0;
+    for (const t of c) {
+      const st = t.length > 3 ? t.slice(0, -1) : t;
+      while (i < u.length && !(u[i] === t || u[i].startsWith(st))) i++;
+      if (i >= u.length) return false;
+      i++;
+    }
+    return true;
+  }
   // v143: câu sai → Mistakes
   function qbMk(mid, it, r, user) {
     if (typeof window.mkAdd !== 'function' || !it || !it.en || !/^(vi|trans|fix|order|cue)$/.test(mid)) return;
