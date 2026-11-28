@@ -1608,6 +1608,8 @@
   .pr-score-msg{ font-weight:600; color:var(--ink); }
   .pr-score-words{ display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:8px; font-family:var(--font-display); font-size:16px; }
   .pr-score-words .ok{ color:var(--moss); font-weight:600; }
+  .pr-score-words .near{ color:#C98A0B; font-weight:600; text-decoration:underline dotted; text-underline-offset:3px; }
+  .pr-near{ margin-top:6px; font-size:13px; color:var(--ink-soft); }
   .pr-score-words .bad{ color:var(--mark); font-weight:600; text-decoration:underline wavy; text-underline-offset:3px; }
   .pr-heard{ margin-top:6px; font-size:12.5px; color:var(--ink-soft); }
   .pr-rec-hint{ margin-bottom:6px; }

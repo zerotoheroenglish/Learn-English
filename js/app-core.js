@@ -2730,8 +2730,13 @@ function prShowScore(out, best) {
   out.appendChild(head);
   if (best.a.length > 1) {
     const words = prEl('div', 'pr-score-words');
-    best.a.forEach((w, i) => words.appendChild(prEl('span', best.hit.has(i) ? 'ok' : 'bad', w)));
+    best.a.forEach((w, i) => words.appendChild(prEl('span', best.hit.has(i) ? 'ok' : best.near && best.near.has(i) ? 'near' : 'bad', w)));
     out.appendChild(words);
+  }
+  // v279: từ máy nghe gần giống → nói rõ phần nào cần chỉnh
+  if (best.near && best.near.size) {
+    const pairs = [...new Set([...best.near].map(([i, h]) => '“' + h + '” ≈ “' + best.a[i] + '”'))];
+    out.appendChild(prEl('div', 'pr-near', '≈ Gần đúng: máy nghe ' + pairs.join(', ') + '. Phụ âm đã khớp, nguyên âm nghe chưa rõ: kéo dài và đọc rõ nguyên âm theo phiên âm phía trên (tính 70% cho từ này).'));
   }
   out.appendChild(prEl('div', 'pr-heard', 'Máy nghe được: "' + best.heard + '"'));
   const info = prEl('details', 'sd-info pr-info');
@@ -7298,9 +7303,39 @@ const vspText = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').re
 const vspTarget = (it, what) => what === 'ex' ? it.ex : it.w.replace(/\s*\.\.\.\??$/, m => m.includes('?') ? '?' : '');
 
 /* chấm một câu trả lời: từ đơn chấm thêm theo mức giống nhau của chữ cái (ship ↔ sheep vẫn được một phần điểm) */
+/* v279: "khung phụ âm" của một từ để nhận ra từ máy nghe GẦN GIỐNG (cùng phụ âm, khác nguyên âm), ví dụ heard ↔ hot, went ↔ want.
+   Máy nhận giọng nói hay đoán nhầm khi chỉ đọc từ rời (không có câu), nên từ gần giống được tính một phần điểm và báo rõ là "gần đúng". */
+function vspKey(w) {
+  let s = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!s) return '';
+  s = s.replace(/^kn/, 'n').replace(/^wr/, 'r').replace(/^wh/, 'w').replace(/ph/g, 'f').replace(/gh/g, '').replace(/ck/g, 'k').replace(/qu/g, 'kw').replace(/q/g, 'k')
+    .replace(/x/g, 'ks').replace(/c(?=[eiy])/g, 's').replace(/tch|ch/g, 'C').replace(/sh/g, 'S').replace(/th/g, '0').replace(/c/g, 'k').replace(/dg/g, 'j')
+    .replace(/([aeiouy])[rw]/g, '$1')                                   // r, w sau nguyên âm (heard ≈ /hɜːd/)
+    .replace(/b/g, 'p').replace(/d/g, 't').replace(/g/g, 'k').replace(/v/g, 'f').replace(/z/g, 's').replace(/j/g, 'C');   // gộp cặp hữu thanh / vô thanh
+  const head = /[aeiouy]/.test(s[0]) ? 'A' : s[0];
+  return (head + s.slice(1).replace(/[aeiouyh]/g, '')).replace(/(.)\1+/g, '$1');
+}
+// từ đồng âm: đọc giống hệt nhau, máy nghe ra từ nào cũng là đúng
+const VSP_HOMO = new Set(['hear|here', 'see|sea', 'threw|through', 'ate|eight', 'won|one', 'knew|new', 'know|no', 'made|maid', 'read|red', 'blew|blue', 'flew|flu', 'rode|road', 'rode|rowed', 'sew|so', 'sewn|sown', 'sold|soled', 'meet|meat', 'buy|by', 'wore|war', 'wear|where', 'write|right', 'rung|wrung', 'led|lead', 'sent|scent', 'sent|cent', 'whole|hole', 'four|for', 'two|to', 'two|too', 'taught|taut', 'brake|break', 'grown|groan', 'thrown|throne', 'shone|shown', 'bear|bare', 'born|borne', 'swore|sore']);
 function vspScore(target, heard) {
   const base = prScore(vspText(target), vspText(heard));
   if (base.score >= 1 || base.a.length > 3) return base;
+  // v279: từ chưa khớp mà máy nghe ra một từ gần giống (cùng khung phụ âm) → tính 0,7 và đánh dấu "gần đúng"
+  const hw = lsNorm(vspText(heard)), near = new Map();
+  base.a.forEach((w, i) => {
+    if (base.hit.has(i)) return;
+    const k = vspKey(w); if (!k) return;
+    const h = hw.find(x => x !== w && !base.a.includes(x) && vspKey(x) === k);
+    if (!h) return;
+    if (VSP_HOMO.has(w + '|' + h) || VSP_HOMO.has(h + '|' + w)) base.hit.add(i);   // đồng âm (hear = here): tính đúng hẳn
+    else near.set(i, h);
+  });
+  base.score = Math.max(base.score, base.hit.size / base.a.length);
+  if (near.size) {
+    const sc = (base.hit.size + near.size * 0.7) / base.a.length;
+    if (sc > base.score) Object.assign(base, { score: sc, near });
+  }
+  if (base.score >= 1) return base;
   const a = base.a.join(''), b = lsNorm(vspText(heard)).join('');
   if (!a || !b) return base;
   const n = a.length, m = b.length;
