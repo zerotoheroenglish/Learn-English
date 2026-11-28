@@ -4766,3 +4766,17 @@
 
 /* v262: tên bài ngữ pháp trên thẻ ôn công thức */
 .rv-fx-les{display:inline-block;margin:2px auto 8px;padding:5px 12px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:800;font-size:14px;border:2px solid var(--soft-bd,var(--ink))}
+
+/* v280: Đọc 3 dạng — mỗi dạng một ô, chấm riêng từng dạng */
+.irr-slots{ display:grid; grid-template-columns:repeat(var(--n, 3), minmax(0, 1fr)); gap:8px; width:100%; max-width:560px; margin:10px auto 6px; align-self:stretch; }
+.irr-slot{ display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; padding:10px 6px; border-radius:14px; border:2px solid var(--paper-line); background:var(--card); color:var(--ink); cursor:pointer; font:inherit; }
+.irr-slot.now{ border-color:var(--rust); box-shadow:0 0 0 3px var(--rust-light); }
+.irr-slot-lab{ font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft); }
+.irr-slot-w{ font-family:var(--font-display); font-size:22px; font-weight:700; overflow-wrap:anywhere; }
+.irr-slot-ipa{ font-size:13px; color:var(--ink-soft); }
+.irr-slot-st{ margin-top:4px; font-size:12px; font-weight:700; color:var(--ink-soft); }
+.irr-slot.ok .irr-slot-st{ color:var(--moss); }
+.irr-slot.mid .irr-slot-st{ color:#C98A0B; }
+.irr-slot.bad .irr-slot-st{ color:var(--mark); }
+.irr-res-h{ font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:4px; }
+

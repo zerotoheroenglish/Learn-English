@@ -9796,6 +9796,18 @@ function irrSpStop() {
   if (prRecog) { try { prRecog.abort(); } catch (e) {} prRecog = null; }
 }
 const irrSpTarget = (v, what) => what === 'ex' && v.ex ? v.ex : irrSay3(v);
+/* v280: "Đọc 3 dạng" chấm TỪNG dạng một (đọc liền 3 từ máy hay nghe nhầm thành câu khác, ví dụ "why won't boot").
+   Dạng nào giống hệt dạng trước (bought – bought, cut – cut – cut) thì gộp thành một ô. */
+function irrSlots(v) {
+  const F = [v.v1, v.v2, v.v3].map(irrFirst), S = [0, 1, 2].map(k => irrSayForm(v, k)), I = [v.ipa, v.ipa2, v.ipa3].map(x => (x || '').split(' · ')[0]);
+  const out = [];
+  [0, 1, 2].forEach(k => {
+    const prev = out[out.length - 1];
+    if (prev && F[k] === F[prev.k] && S[k] === S[prev.k]) { prev.lab += ' · V' + (k + 1); return; }
+    out.push({ k, lab: 'V' + (k + 1), w: F[k], ipa: I[k] });
+  });
+  return out;
+}
 function irrStartSpeak(only) {
   irrSpStop();
   const items = only || irr.unit.items;
@@ -9830,20 +9842,35 @@ function irrRenderSpeak() {
   top.appendChild(dots);
   body.appendChild(top);
   const card = lsEl('div', 'tense-card wr-card vsp-card');
-  card.appendChild(lsEl('div', 'vc-q-label', S.what === 'ex' ? 'Đọc to câu này' : 'Đọc to cả 3 dạng'));
+  const SL = S.what === 'ex' ? null : irrSlots(v);
+  if (SL && !q.f) { q.f = SL.map(() => null); q.k = 0; q.view = null; }
+  const slot = SL ? SL[q.k] : null;
+  const tgt = slot ? slot.w : target;
+  card.appendChild(lsEl('div', 'vc-q-label', S.what === 'ex' ? 'Đọc to câu này' : SL.length > 1 ? 'Đọc từng dạng · chạm ô để chọn' : 'Đọc to từ này'));
   if (S.what !== 'ex' && IRR_SOUND[v.v1]) card.appendChild(lsEl('div', 'irr-alt', `⚑ Viết giống nhau nhưng đọc khác: V1 ${(v.ipa || '').split(' · ')[0]}, V2 – V3 ${(v.ipa2 || '').split(' · ')[0]}. Nên luyện thêm bằng câu ví dụ.`));
   if (S.what === 'ex' && v.ex) {
     const ex = lsEl('div', 'vsp-sent'); ex.innerHTML = irrExHtml(v, false); card.appendChild(ex);
     if (v.exvi) card.appendChild(lsEl('div', 'vsp-sent-vi', v.exvi));
     card.appendChild(lsEl('div', 'vsp-sub', `${v.v1} – ${v.v2} – ${v.v3} · ${v.meaning}`));
   } else {
-    card.appendChild(lsEl('div', 'vc-f-big irr-say3', `${irrFirst(v.v1)} – ${irrFirst(v.v2)} – ${irrFirst(v.v3)}`));
-    card.appendChild(lsEl('div', 'vc-f-ipa', [v.ipa, v.ipa2, v.ipa3].map(x => (x || '').split(' · ')[0]).join('  ')));
+    const row = lsEl('div', 'irr-slots'); row.style.setProperty('--n', SL.length);
+    SL.forEach((sl, j) => {
+      const r = q.f[j];
+      const b = lsEl('button', 'irr-slot' + (j === q.k ? ' now' : '') + (r ? ' ' + vspCls(r.pct) : ''));
+      b.type = 'button';
+      b.appendChild(lsEl('span', 'irr-slot-lab', sl.lab));
+      b.appendChild(lsEl('span', 'irr-slot-w', sl.w));
+      b.appendChild(lsEl('span', 'irr-slot-ipa', sl.ipa));
+      b.appendChild(lsEl('span', 'irr-slot-st', r ? r.pct + '%' : j === q.k ? '🎙️ đang chọn' : 'chưa đọc'));
+      b.addEventListener('click', () => { if (S.busy) return; q.k = j; q.view = j; speak(irrSayForm(v, sl.k), 0.75); irrRenderSpeak(); });
+      row.appendChild(b);
+    });
+    card.appendChild(row);
     card.appendChild(lsEl('div', 'vsp-sub', v.meaning));
   }
   if (q.prev != null) card.appendChild(lsEl('div', 'vsp-prev ' + vspCls(q.prev), `Kỷ lục trước: ${q.prev}%`));
   const audio = lsEl('div', 'wr-audio');
-  const sample = S.what === 'ex' ? target : irrSaySample(v);
+  const sample = S.what === 'ex' ? target : irrSayForm(v, slot.k);
   const a1 = lsEl('button', 'ls-slow', '🔊 Nghe mẫu'); a1.addEventListener('click', () => speak(sample, S.what === 'ex' ? 0.85 : 0.75));
   const a2 = lsEl('button', 'ls-slow', '🐢 Chậm'); a2.addEventListener('click', () => speak(sample, 0.5));
   audio.appendChild(a1); audio.appendChild(a2);
@@ -9856,23 +9883,37 @@ function irrRenderSpeak() {
     out.textContent = 'Trình duyệt này chưa hỗ trợ nhận dạng giọng nói nên chưa chấm điểm được. Trên iPhone hãy mở app bằng Safari; trên máy tính dùng Chrome hoặc Edge. Bạn vẫn có thể ghi âm để tự so với giọng mẫu.';
   } else if (q.err) {
     out.className = 'pr-speak-out warn'; out.textContent = q.err;
-  } else if (q.last) {
+  } else if (SL && q.view != null && q.fl && q.fl[q.view]) {
+    out.appendChild(lsEl('div', 'irr-res-h', 'Kết quả “' + SL[q.view].w + '”'));
+    const o2 = lsEl('div'); prShowScore(o2, q.fl[q.view]); out.className = o2.className; while (o2.firstChild) out.appendChild(o2.firstChild);
+    if (q.best) out.appendChild(lsEl('div', 'vsp-tries', `Cả ${SL.length > 1 ? SL.length + ' dạng' : 'từ'}: ${q.best.pct}% (trung bình kết quả cao nhất của từng dạng)`));
+  } else if (!SL && q.last) {
     prShowScore(out, q.last);
     if (q.tries > 1) out.appendChild(lsEl('div', 'vsp-tries', `Lần ${q.tries} · độ khớp cao nhất lượt này: ${q.best.pct}%`));
   }
   out.classList.add('vsp-out');
   const btns = lsEl('div', 'pr-speak-btns vsp-btns');
-  const mic = lsEl('button', 'btn-primary pr-mic', S.busy ? '👂 Đang nghe… hãy đọc to' : q.tries ? '🎙️ Nói lại' : '🎙️ Bấm rồi đọc to');
+  const mic = lsEl('button', 'btn-primary pr-mic', S.busy ? '👂 Đang nghe… hãy đọc to' : SL ? '🎙️ Đọc: ' + tgt : q.tries ? '🎙️ Nói lại' : '🎙️ Bấm rồi đọc to');
   if (S.busy) mic.classList.add('listening');
   mic.disabled = !PR_SR;
   mic.addEventListener('click', () => {
     if (S.busy) { try { prRecog && prRecog.stop(); } catch (e) {} return; }
     S.busy = true; q.err = '';
     irrRenderSpeak();
-    vspListen(target, (best, err) => {
+    vspListen(tgt, (best, err) => {
       if (irr.sp !== S || S.qs[S.idx] !== q) return;
       S.busy = false;
-      if (best) {
+      if (best && SL) {
+        best.pct = Math.round(best.score * 100);
+        q.tries++;
+        const j = q.k;
+        q.fl = q.fl || []; q.fl[j] = best;
+        if (!q.f[j] || best.pct > q.f[j].pct) q.f[j] = best;
+        q.view = j;
+        if (q.f.every(Boolean)) { q.best = { pct: Math.round(q.f.reduce((a, r) => a + r.pct, 0) / q.f.length) }; irrSpSave(v, S.what, q.best.pct); }
+        // đọc đạt thì chuyển sang dạng tiếp theo chưa đọc
+        if (best.pct >= 60) { const nx = q.f.findIndex((r, i) => !r && i !== j); if (nx >= 0) q.k = nx; }
+      } else if (best) {
         best.pct = Math.round(best.score * 100);
         q.tries++; q.last = best;
         if (!q.best || best.pct > q.best.pct) q.best = best;
@@ -9882,7 +9923,7 @@ function irrRenderSpeak() {
     }, t => { const b = irrBody(), o = b && b.querySelector('.vsp-out'); if (o && irr.sp === S && S.busy) { o.className = 'pr-speak-out vsp-out vsp-live'; o.textContent = '👂 ' + t; } });
   });
   const rec = lsEl('button', 'btn-ghost pr-rec', '⏺ Ghi âm & nghe lại');
-  rec.addEventListener('click', () => prToggleRecord(target, rec, recOut));
+  rec.addEventListener('click', () => prToggleRecord(tgt, rec, recOut));
   btns.appendChild(mic); btns.appendChild(rec);
   body.appendChild(btns);
   body.appendChild(out);
@@ -9905,7 +9946,7 @@ function irrSpeakSummary() {
   if (!done.length) {
     box.appendChild(lsEl('div', 'vc-done-big', '🎙️'));
     box.appendChild(lsEl('div', 'ls-verdict', 'Bạn chưa nói từ nào trong lượt này.'));
-    box.appendChild(lsEl('div', 'vc-done-sub', 'Bấm 🎙️ rồi đọc to cả 3 dạng để app đo độ khớp nhận diện giọng nói.'));
+    box.appendChild(lsEl('div', 'vc-done-sub', 'Bấm 🎙️ rồi đọc từng dạng để app đo độ khớp nhận diện giọng nói.'));
     const again = lsEl('button', 'btn-primary', 'Bắt đầu lại'); again.addEventListener('click', () => irrStartSpeak());
     box.appendChild(again);
     body.appendChild(box);

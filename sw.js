@@ -1,7 +1,7 @@
 // Offline support: keep the app shell cached; translation/IPA requests always go to the network.
-const CACHE = 'hoc-tieng-anh-v279';
+const CACHE = 'hoc-tieng-anh-v280';
 const PREFIX = 'hoc-tieng-anh-';
-const SHELL = ["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./app.css?h=3aae9c27b9","./js/data-core.js?h=c695a44e4d","./js/data-vocab.js?h=de1ae4d88a","./js/app-core.js?h=4e136baebe","./js/app-sync.js?h=78b85a839c","./js/app-feedback.js?h=7879ae7043","./js/data-exercises.js?h=4f4a895609","./js/app-exercises.js?h=a1b736517c","./js/app-review.js?h=8ba45cfe80","./js/app-gxlearn.js?h=687d5aea98","./js/app-onboard.js?h=107697c1c7","./js/app-guide.js?h=2ae6fc1b9e","./js/app-backup.js?h=9cb8726de3"];
+const SHELL = ["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./app.css?h=4839cc1375","./js/data-core.js?h=c695a44e4d","./js/data-vocab.js?h=de1ae4d88a","./js/app-core.js?h=a0687dc049","./js/app-sync.js?h=78b85a839c","./js/app-feedback.js?h=7879ae7043","./js/data-exercises.js?h=4f4a895609","./js/app-exercises.js?h=a1b736517c","./js/app-review.js?h=8ba45cfe80","./js/app-gxlearn.js?h=687d5aea98","./js/app-onboard.js?h=107697c1c7","./js/app-guide.js?h=2ae6fc1b9e","./js/app-backup.js?h=9cb8726de3"];
 // Tab / dữ liệu nạp khi cần: KHÔNG tải sẵn lúc cài (đỡ tốn mạng và pin); được lưu offline khi bạn mở lần đầu.
 // Khi cập nhật phiên bản, file nào không đổi (cùng mã băm) được chép từ bộ nhớ cũ sang, nên vẫn dùng offline được.
 const LAZY_FILES = ["./js/data-vocab-vi.js?h=86a0d1968d","./js/tab-shadowing.js?h=0bc44c015c","./js/tab-questions.js?h=4679ea68e3","./js/tab-reading.js?h=ffd1ae51ff","./js/tab-talk.js?h=d09ed3f3a8","./js/tab-para.js?h=f2f7a86a27"];
