@@ -1268,6 +1268,12 @@
       go.addEventListener('click', () => { if (go.disabled) return; go.disabled = true; go.textContent = 'Đang chuẩn bị thẻ…'; start(x); });
       c.appendChild(go);
       if (cap < n) c.appendChild(E('div', 'rv-note', `Mỗi phiên tối đa ${set.max} thẻ. Ôn xong phiên này, bấm lại để ôn tiếp.`));
+      // v282: viết các thẻ từ vựng đến hạn (tab Viết từ vựng dùng chung lịch ôn này)
+      if (x.v.length && (!window.htaIsPC || window.htaIsPC())) {
+        const wv = E('button', 'btn-ghost rv-go rv-write', `✍️ Viết ${x.v.length} từ vựng đến hạn`); wv.type = 'button';
+        wv.addEventListener('click', () => { if (!window.secOpen) return; window.secOpen('review', 'vwrite'); Promise.resolve(window.appLoadTab ? window.appLoadTab('page-vwrite') : 0).then(() => setTimeout(() => window.vwStartDue && window.vwStartDue(), 80)).catch(() => {}); });
+        c.appendChild(wv);
+      }
     } else {
       c.appendChild(E('div', 'rv-big', '🎉'));
       c.appendChild(E('div', 'rv-big-l', 'Hôm nay bạn đã ôn xong!'));

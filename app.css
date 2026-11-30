@@ -4780,3 +4780,23 @@
 .irr-slot.bad .irr-slot-st{ color:var(--mark); }
 .irr-res-h{ font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:4px; }
 
+/* v281: Viết từ vựng */
+.vw-stats{ margin-bottom:12px; }
+.vw-ladder,.vw-go,.vw-why,.vw-empty{ margin-bottom:12px; }
+.vw-steps{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-top:8px; }
+@media (max-width:640px){ .vw-steps{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+.vw-step{ display:flex; flex-direction:column; gap:2px; min-width:0; padding:10px; border:2px solid var(--paper-line); border-radius:14px; }
+.vw-step-i{ font-size:20px; }
+.vw-step b{ font-size:14px; }
+.vw-step small{ font-size:12px; color:var(--ink-soft); }
+.vw-step-n{ margin-top:4px; font-size:12px; font-weight:700; color:var(--rust); }
+.vw-go .colloc-chips{ margin:6px 0 10px; }
+.vw-start{ width:100%; margin-top:6px; }
+.vw-why summary{ cursor:pointer; font-weight:700; }
+.vw-why ul{ margin:8px 0 0; padding-left:20px; display:grid; gap:4px; }
+.vw-lv{ display:inline-block; margin-bottom:8px; padding:3px 10px; border-radius:999px; background:var(--rust-light); color:var(--rust); font-size:12px; font-weight:700; }
+.vw-play{ display:block; margin:10px auto; width:76px; height:76px; border-radius:50%; border:2px solid var(--rust); background:var(--rust-light); font-size:32px; cursor:pointer; }
+.vw-cloze{ font-size:20px; line-height:1.6; margin:8px 0; overflow-wrap:anywhere; }
+.vw-hintvi{ font-size:14px; color:var(--ink-soft); }
+.vw-ans{ font-family:var(--font-display); font-size:26px; font-weight:700; letter-spacing:.02em; }
+
