@@ -51,6 +51,16 @@
     if (!m) return null;
     return { html: html.replace(/<b>.*?<\/b>/, '<span class="wr-gap">_____</span>'), ans: m[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<') };
   }
+  // v282: nhãn loại từ rõ ràng (danh từ / động từ / tính từ…) kèm viết tắt trong từ điển
+  const POS_AB = { n: 'n', v: 'v', adj: 'adj', adv: 'adv', phr: 'phr', prep: 'prep', conj: 'conj', pron: 'pron', det: 'det', num: 'num', interj: 'interj' };
+  function posTag(it) {
+    const vi = VC_POS[it.pos];
+    if (!vi) return null;
+    const t = E('span', 'vw-pos vw-pos-' + (['n', 'v', 'adj', 'adv'].includes(it.pos) ? it.pos : 'x'));
+    t.appendChild(E('b', null, vi.charAt(0).toUpperCase() + vi.slice(1)));
+    t.appendChild(E('small', null, ' (' + POS_AB[it.pos] + '.)'));
+    return t;
+  }
   const lvOf = it => { const r = mem[K(it)]; let lv = r ? r.lv : 0; if (lv === 3 && !cloze(it)) lv = 2; return lv; };
 
   const st = { view: 'home', S: null };
@@ -174,11 +184,12 @@
     const card = E('div', 'tense-card wr-card vw-card');
     const L = LADDER[lv];
     card.appendChild(E('div', 'vw-lv', q.retype ? '✍️ Chép lại đúng một lần' : q.again ? '🔁 Viết lại từ trí nhớ' : `${L.icon} Bậc ${lv + 1} · ${L.t}`));
-    const pos = VC_POS[it.pos] || '';
+    const pt = () => { const p = posTag(it); if (p) { const w = E('div', 'vw-pos-row'); w.appendChild(E('span', 'vw-pos-l', 'Loại từ:')); w.appendChild(p); card.appendChild(w); } };
     if (lv === 2 && !q.done && !q.retype) {
       card.appendChild(E('div', 'vc-q-label', 'Nghe rồi viết từ bạn nghe được'));
       const big = E('button', 'vw-play', '🔊'); big.setAttribute('aria-label', 'Nghe lại'); big.addEventListener('click', () => speak(it.w, 0.8));
       card.appendChild(big);
+      pt();
       if (q.peek) card.appendChild(E('div', 'vc-f-big vc-f-vi wr-mean', it.vi));
       else { const pk = E('button', 'ls-slow', '💡 Xem nghĩa'); pk.addEventListener('click', () => { q.peek = true; render(); }); card.appendChild(pk); }
     } else if (lv === 3 && !q.again) {
@@ -186,11 +197,12 @@
       const c = cloze(it), ex = E('div', 'vw-cloze');
       ex.innerHTML = q.done ? vcExMain(it) : c.html;
       card.appendChild(ex);
-      card.appendChild(E('div', 'vw-hintvi', 'Nghĩa của từ: ' + it.vi + (pos ? ' · ' + pos : '')));
+      card.appendChild(E('div', 'vw-hintvi', 'Nghĩa của từ: ' + it.vi));
+      pt();
     } else {
       card.appendChild(E('div', 'vc-q-label', 'Viết bằng tiếng Anh'));
       card.appendChild(E('div', 'vc-f-big vc-f-vi wr-mean', it.vi));
-      if (pos) card.appendChild(E('div', 'vc-pos', pos));
+      pt();
       if (lv === 0 || q.retype) card.appendChild(q.retype || q.done ? (() => { const d = E('div', 'wr-mask'); d.appendChild(E('span', 'vw-ans', ans)); return d; })() : maskHtml(ans));
       else card.appendChild(E('div', 'wr-count', `${[...ans].filter(ch => /[a-z0-9]/i.test(plain(ch))).length} chữ cái` + (ans.includes(' ') ? ` · ${ans.split(' ').length} từ` : '')));
     }
@@ -235,6 +247,7 @@
       box.appendChild(E('div', 'ls-verdict', q.again ? 'Đã viết lại được từ trí nhớ 👍' : ok ? (q.up ? `Chính xác! Lên bậc ${Math.min(q.lv + 2, 4)} 🎉` : 'Chính xác! 🎉') : 'Đã chép lại. Cuối lượt viết lại từ này một lần nữa.'));
       const line = E('div', 'ls-sentence');
       line.appendChild(E('span', 'wr-ans', it.w));
+      { const p = posTag(it); if (p) line.appendChild(p); }
       if (it.ipa) line.appendChild(E('span', 'vc-ipa wr-ipa', it.ipa));
       const pl = E('span', 'play-mini', '▶'); pl.setAttribute('role', 'button'); pl.addEventListener('click', () => speak(it.w, 0.8));
       line.appendChild(pl);

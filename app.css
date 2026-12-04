@@ -4799,4 +4799,16 @@
 .vw-cloze{ font-size:20px; line-height:1.6; margin:8px 0; overflow-wrap:anywhere; }
 .vw-hintvi{ font-size:14px; color:var(--ink-soft); }
 .vw-ans{ font-family:var(--font-display); font-size:26px; font-weight:700; letter-spacing:.02em; }
+/* v282: nhãn loại từ trong Viết từ vựng */
+.vw-pos-row{ display:flex; align-items:center; justify-content:center; gap:8px; margin:6px 0 4px; flex-wrap:wrap; }
+.vw-pos-l{ font-size:13px; color:var(--ink-soft); }
+.vw-pos{ display:inline-flex; align-items:baseline; gap:2px; padding:3px 12px; border-radius:999px; border:1.5px solid currentColor; font-size:14px; line-height:1.4; }
+.vw-pos b{ font-weight:700; }
+.vw-pos small{ font-size:12px; opacity:.8; }
+.vw-pos-n{ color:#2B7FD8; }
+.vw-pos-v{ color:#D9542B; }
+.vw-pos-adj{ color:#1E9E6A; }
+.vw-pos-adv{ color:#9A55D6; }
+.vw-pos-x{ color:var(--ink-soft); }
+.ls-sentence .vw-pos{ margin:0 8px; font-size:12px; padding:1px 9px; }
 
