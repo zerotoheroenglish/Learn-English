@@ -7978,6 +7978,17 @@ function vcRenderHome() {
   rc.setAttribute('aria-pressed', vc.rev ? 'true' : 'false');
   rc.addEventListener('click', () => { vc.rev = !vc.rev; vc.pos = null; vc.revN = 60; vcRenderHome(); });
   pc.appendChild(rc);
+  // v283: GET — 5 cấu trúc (nạp khi bấm)
+  const gc = lsEl('button', 'colloc-chip vr-chip gt-chip', '🔑 GET · 5 cấu trúc');
+  gc.addEventListener('click', () => {
+    gc.disabled = true;
+    Promise.resolve(window.appLoadData ? window.appLoadData('get') : 0).then(() => {
+      if (!window.vcGetOpen) throw new Error('get');
+      vc.view = 'get';
+      window.vcGetOpen(vcRoot, () => { vc.view = 'home'; vcRenderHome(); });
+    }).catch(() => { gc.disabled = false; gc.textContent = '🔑 GET · chưa tải được, bấm lại'; });
+  });
+  pc.appendChild(gc);
   VC_POS_TABS.forEach(([k, label]) => {
     const c = lsEl('button', 'colloc-chip' + (vc.pos === k ? ' active' : ''), label);
     c.setAttribute('aria-pressed', vc.pos === k ? 'true' : 'false');

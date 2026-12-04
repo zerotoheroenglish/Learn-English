@@ -4812,3 +4812,45 @@
 .vw-pos-x{ color:var(--ink-soft); }
 .ls-sentence .vw-pos{ margin:0 8px; font-size:12px; padding:1px 9px; }
 
+/* v283: GET — 5 cấu trúc (trong Từ vựng) */
+.gt-chip{ border-color:var(--rust); color:var(--rust); font-weight:700; }
+.gt-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+.gt-top-t{ font-weight:700; color:var(--ink-soft); }
+.gt-hero{ margin-bottom:12px; }
+.gt-hero-k{ font-family:var(--font-display); font-size:44px; font-weight:800; letter-spacing:.04em; color:var(--rust); line-height:1; }
+.gt-hero-t{ font-size:20px; font-weight:700; margin-top:6px; }
+.gt-hero-s{ font-size:14px; color:var(--ink-soft); margin-top:4px; }
+.gt-list{ display:grid; gap:10px; }
+.gt-card{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:14px 16px; border-radius:16px; border:2px solid var(--paper-line); background:var(--card); color:var(--ink); font:inherit; cursor:pointer; }
+.gt-card:hover{ border-color:var(--rust); }
+.gt-n{ flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--rust-light); color:var(--rust); font-weight:800; }
+.gt-card-tx{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; }
+.gt-f{ font-family:var(--font-mono); font-size:16px; }
+.gt-vi{ font-size:14px; }
+.gt-meta{ font-size:12px; color:var(--ink-soft); }
+.gt-go{ font-size:24px; color:var(--ink-soft); }
+.gt-mix{ width:100%; margin-top:14px; }
+.gt-head{ margin-bottom:12px; }
+.gt-formula{ display:inline-block; font-family:var(--font-mono); font-size:20px; font-weight:700; padding:6px 14px; border-radius:12px; background:var(--rust-light); color:var(--rust); }
+.gt-mean{ font-size:17px; font-weight:600; margin:8px 0 4px; }
+.gt-notes{ margin:6px 0 0; padding-left:20px; display:grid; gap:4px; font-size:14px; }
+.gt-items{ display:grid; gap:10px; }
+.gt-item{ padding:12px 14px; border-radius:14px; border:1.5px solid var(--paper-line); background:var(--card); }
+.gt-item-h{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.gt-p{ font-size:17px; }
+.gt-pvi{ color:var(--ink-soft); font-size:14px; }
+.gt-ex{ display:flex; gap:10px; align-items:flex-start; margin-top:8px; padding-left:2px; }
+.gt-ex-t{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.gt-ex-en{ font-size:15px; }
+.gt-ex-en b{ color:var(--rust); }
+.gt-ex-vi{ font-size:13px; color:var(--ink-soft); }
+.gt-q-s{ font-size:20px; line-height:1.6; margin:6px 0 12px; overflow-wrap:anywhere; }
+.gt-q-s .wr-gap.ok{ color:var(--moss); font-weight:700; }
+.gt-q-s .wr-gap.bad{ color:var(--mark); font-weight:700; }
+.gt-opts{ display:grid; gap:8px; }
+.gt-fb{ margin-top:10px; display:grid; gap:8px; }
+.gt-why{ font-size:14px; color:var(--ink-soft); }
+.gt-wrong{ display:grid; gap:8px; text-align:left; margin:10px 0; }
+.gt-wrong-r{ display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:12px; border:1.5px solid var(--paper-line); }
+.gt-wrong-r span{ font-size:13px; color:var(--ink-soft); }
+.ls-verdict.gt-bad{ color:var(--mark); }
