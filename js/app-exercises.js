@@ -67,7 +67,7 @@ const SC_SYN = [['big', 'large', 'huge'], ['small', 'little', 'tiny'], ['buy', '
   ['delicious', 'tasty'], ['difficult', 'hard'], ['easy', 'simple'], ['beautiful', 'pretty', 'lovely'], ['angry', 'mad'], ['afraid', 'scared'],
   ['often', 'usually', 'regularly'], ['test', 'exam'], ['teacher', 'tutor'], ['phone', 'call'], ['money', 'cash'], ['meal', 'food', 'dish'],
   ['allow', 'let'], ['help', 'assist'], ['receive', 'get'], ['return', 'come'], ['arrive', 'reach', 'come'], ['choose', 'pick', 'select'],
-  ['important', 'essential', 'vital'], ['problem', 'issue', 'trouble'], ['enough', 'sufficient'], ['maybe', 'perhaps'], ['also', 'too']];
+  ['important', 'essential', 'vital'], ['problem', 'issue', 'trouble'], ['enough', 'sufficient'], ['maybe', 'perhaps'], ['also', 'too'], ['bed', 'sleep', 'sleeping']];
 const SC_SYNMAP = {};
 SC_SYN.forEach((g, i) => g.forEach(w => { (SC_SYNMAP[w] = SC_SYNMAP[w] || []).push(i); }));
 let SC_IRR = null;

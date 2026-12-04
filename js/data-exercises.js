@@ -1733,7 +1733,7 @@ const EX_A2 = {
    ['My son loves playing football.', 'Con trai tôi rất thích chơi bóng đá.'],
    ['They like travelling by train.', 'Họ thích đi du lịch bằng tàu.'],
    ['I can’t stand sitting in traffic.', 'Tôi không chịu nổi cảnh ngồi kẹt xe.'],
-   ['She likes reading before bed.', 'Cô ấy thích đọc sách trước khi ngủ.'],
+   ['She likes reading before bed.', 'Cô ấy thích đọc sách trước khi ngủ.', ['She likes reading books before bed.', 'She likes reading a book before bed.', 'She likes reading before going to bed.', 'She likes reading books before going to bed.', 'She likes reading before she goes to bed.', 'She likes reading before sleeping.', 'She likes reading before going to sleep.', 'She likes reading books before going to sleep.', 'She likes reading a book before going to sleep.']],
    ['We don’t like eating out every day.', 'Chúng tôi không thích ăn ngoài mỗi ngày.'],
    ['My wife enjoys growing vegetables.', 'Vợ tôi thích trồng rau.'],
    ['I hate washing the dishes.', 'Tôi ghét rửa chén.']
