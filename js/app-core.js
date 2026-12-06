@@ -7053,7 +7053,7 @@ const VC_CATS = [['life', 'Cuộc sống hằng ngày'], ['people', 'Con ngườ
                  ['world', 'Thế giới quanh ta'], ['modern', 'Xã hội hiện đại'], ['fun', 'Giải trí & văn hoá'], ['pro', 'Chuyên ngành']];
 // v109: cách xếp thứ hai — theo mục tiêu giao tiếp
 const VC_GOALS = [['g-me', '👋 Giới thiệu bản thân & người khác', ['basics', 'family', 'appearance', 'personality', 'relationships', 'jobs']],
-  ['g-day', '⏰ Sinh hoạt hằng ngày', ['routine', 'home', 'time', 'colors', 'clothes', 'weather', 'body', 'gettake']],
+  ['g-day', '⏰ Sinh hoạt hằng ngày', ['routine', 'home', 'time', 'colors', 'clothes', 'weather', 'body', 'gettake', 'get5']],
   ['g-eat', '🛒 Ăn uống & mua sắm', ['food', 'fruitveg', 'cooking', 'restaurant', 'shopping', 'finance']],
   ['g-go', '🧳 Đi lại & du lịch', ['city', 'transport', 'travel', 'holidays', 'nature', 'animals']],
   ['g-work', '💼 Học tập & công việc', ['school', 'office', 'technology', 'science', 'cg3d']],
@@ -7071,7 +7071,7 @@ VOCAB_TOPICS.forEach(t => {
   t.items = [];
   t.groups.forEach((g, gi) => {
     g.topic = t; g.index = gi;
-    g.items = g.words.map(([w, pos, ipa, vi, ex, lv, exvi, sense]) => ({ w, pos, ipa, vi, ex, exvi: exvi || (typeof VB_EXVI !== 'undefined' ? VB_EXVI[w] : ''), lv: lv || 3, tid: t.id, gi, sense }));
+    g.items = g.words.map(([w, pos, ipa, vi, ex, lv, exvi, sense, use]) => ({ w, pos, ipa, vi, ex, exvi: exvi || (typeof VB_EXVI !== 'undefined' ? VB_EXVI[w] : ''), lv: lv || 3, tid: t.id, gi, sense: sense || undefined, use: use || undefined }));
     t.items.push(...g.items);
   });
   // Each topic is split by CEFR level, then each level into lessons of ~20 words (kept in theme order)
@@ -7978,17 +7978,13 @@ function vcRenderHome() {
   rc.setAttribute('aria-pressed', vc.rev ? 'true' : 'false');
   rc.addEventListener('click', () => { vc.rev = !vc.rev; vc.pos = null; vc.revN = 60; vcRenderHome(); });
   pc.appendChild(rc);
-  // v283: GET — 5 cấu trúc (nạp khi bấm)
-  const gc = lsEl('button', 'colloc-chip vr-chip gt-chip', '🔑 GET · 5 cấu trúc');
-  gc.addEventListener('click', () => {
-    gc.disabled = true;
-    Promise.resolve(window.appLoadData ? window.appLoadData('get') : 0).then(() => {
-      if (!window.vcGetOpen) throw new Error('get');
-      vc.view = 'get';
-      window.vcGetOpen(vcRoot, () => { vc.view = 'home'; vcRenderHome(); });
-    }).catch(() => { gc.disabled = false; gc.textContent = '🔑 GET · chưa tải được, bấm lại'; });
-  });
-  pc.appendChild(gc);
+  // v285: GET — mở chủ đề từ vựng "Cụm từ với GET (5 cấu trúc)" (học như mọi chủ đề: danh sách, thẻ nhớ, kiểm tra, viết, phát âm)
+  const gt5 = VOCAB_TOPICS.find(t => t.id === 'get5');
+  if (gt5) {
+    const gc = lsEl('button', 'colloc-chip vr-chip gt-chip', '🔑 GET · 5 cấu trúc');
+    gc.addEventListener('click', () => vcOpenTopic(gt5));
+    pc.appendChild(gc);
+  }
   VC_POS_TABS.forEach(([k, label]) => {
     const c = lsEl('button', 'colloc-chip' + (vc.pos === k ? ' active' : ''), label);
     c.setAttribute('aria-pressed', vc.pos === k ? 'true' : 'false');
