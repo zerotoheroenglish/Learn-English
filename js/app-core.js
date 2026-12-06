@@ -7981,7 +7981,7 @@ function vcRenderHome() {
   // v285: GET — mở chủ đề từ vựng "Cụm từ với GET (5 cấu trúc)" (học như mọi chủ đề: danh sách, thẻ nhớ, kiểm tra, viết, phát âm)
   const gt5 = VOCAB_TOPICS.find(t => t.id === 'get5');
   if (gt5) {
-    const gc = lsEl('button', 'colloc-chip vr-chip gt-chip', '🔑 GET · 5 cấu trúc');
+    const gc = lsEl('button', 'colloc-chip vr-chip gt-chip', '🔑 Cụm từ GET');
     gc.addEventListener('click', () => vcOpenTopic(gt5));
     pc.appendChild(gc);
   }
